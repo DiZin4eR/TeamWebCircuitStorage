@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form th:action="@{/element-model/save}"
+      th:object="${elementModel}"
+      method="post">
+
+  <label>Name:</label>
+  <input type="text" th:field="*{name}" />
+  <div th:if="${#fields.hasErrors('name')}"
+       th:errors="*{name}"
+       style="color:red"></div>
+
+  <label>Model:</label>
+  <input type="text" th:field="*{model}" />
+  <div th:if="${#fields.hasErrors('model')}"
+       th:errors="*{model}"
+       style="color:red"></div>
+
+  <label>Category:</label>
+  <select th:field="*{category}">
+    <option value="">-- select --</option>
+    <option th:each="c : ${categories}"
+            th:value="${c}"
+            th:text="${c}">
+    </option>
+  </select>
+  <div th:if="${#fields.hasErrors('category')}"
+       th:errors="*{category}"
+       style="color:red"></div>
+
+  <label>Description:</label>
+  <input type="text" th:field="*{description}" />
+  <div th:if="${#fields.hasErrors('description')}"
+       th:errors="*{description}"
+       style="color:red"></div>
+
+  <label>Datasheet URL:</label>
+  <input type="text" th:field="*{datasheetUrl}" />
+
+  <label>Pins:</label>
+  <div>
+    <div th:each="p : ${pins}">
+      <label>
+        <input type="checkbox"
+               th:field="*{pins}"
+               th:value="${p}" />
+        <span th:text="${p}"></span>
+      </label>
+    </div>
+  </div>
+
+  <div th:if="${#fields.hasErrors('pins')}"
+       th:errors="*{pins}"
+       style="color:red"></div>
+
+  <button type="submit">Save</button>
+</form>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>element-model-view</title>
+</head>
+<body>
+<h1>
+    Element Models List:
+</h1>
+<table style="border: 1px solid black">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Model</th>
+        <th>Category</th>
+        <th>Description</th>
+        <th>Datasheet URL</th>
+        <th>Pins</th>
+    </tr>
+    <tr th:each="elementModel : ${elementModels}" style="border: 1px solid black">
+        <td th:text="${elementModel.id}">1</td>
+        <td th:text="${elementModel.name}">name</td>
+        <td th:text="${elementModel.model}">model</td>
+        <td th:text="${elementModel.category}">category</td>
+        <td th:text="${elementModel.description}">description</td>
+        <td>
+            <a th:href="${elementModel.datasheetUrl}">
+                datasheet url
+            </a>
+        </td>
+        <td th:text="${elementModel.pins}">pins</td>
+        <td>
+            <form th:action="@{/element-model/delete/{id}(id=${elementModel.id})}"
+                  method="post"
+                  style="display:inline">
+                <button type="submit"
+                    onclick="return confirm('Delete this element?')">
+                    delete
+                </button>
+            </form>
+        </td>
+    </tr>
+</table>
+<button>
+    <a href="/element-model/new">Add Element Model</a>
+</button>
+</body>
+</html>
