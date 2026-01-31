@@ -32,12 +32,18 @@ public class Student implements UserDetails {
     private String surname;
     @Column(nullable = false, unique = true)
     private String email;
-    private final Instant createdAt = Instant.now();
+    private Instant createdAt;
+    @Enumerated(EnumType.STRING)
     private Role role = Role.STUDENT;
+
+    @PrePersist
+    public void onCreate() {
+        createdAt = Instant.now();
+    }
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of(new SimpleGrantedAuthority(role.getName()));
+        return List.of(new SimpleGrantedAuthority("ROLE_" + role.getName()));
     }
 
     @Override
@@ -49,4 +55,16 @@ public class Student implements UserDetails {
     public String getUsername() {
         return index;
     }
+
+    @Override
+    public boolean isAccountNonExpired() { return true; }
+
+    @Override
+    public boolean isAccountNonLocked() { return true; }
+
+    @Override
+    public boolean isCredentialsNonExpired() { return true; }
+
+    @Override
+    public boolean isEnabled() { return true; }
 }

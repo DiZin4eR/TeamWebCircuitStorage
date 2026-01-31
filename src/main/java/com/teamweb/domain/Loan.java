@@ -20,16 +20,14 @@ public class Loan {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     @ManyToOne(optional = false)
-    private Unit unit;
+    private ElementModel elementModel;
+    private Long amount;
     @ManyToOne(optional = false)
     private Student student;
 
     private final Instant createdAt = Instant.now();
     @Column(nullable = false)
-    private Instant expectedReturnDate;
-    private Instant actualReturnDate;
-    @Column(nullable = false)
+    @Enumerated(EnumType.STRING)
     private LoanStatus status;
-    private String notes;
-    
+
 }

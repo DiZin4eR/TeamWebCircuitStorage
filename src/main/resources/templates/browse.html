@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+
+    <title>TeamWeb Circuit Database</title>
+
+    <!-- Bootstrap core CSS -->
+    <link rel="stylesheet" th:href="@{/vendor/bootstrap/css/bootstrap.min.css}">
+
+
+    <!-- Additional CSS Files -->
+    <link rel="stylesheet" th:href="@{/assets/css/fontawesome.css}">
+    <link rel="stylesheet" th:href="@{/assets/css/teamweb-database.css}">
+    <link rel="stylesheet" th:href="@{/assets/css/owl.css}">
+    <link rel="stylesheet" th:href="@{/assets/css/animate.css}">
+    <link rel="stylesheet" href="https://unpkg.com/swiper@7/swiper-bundle.min.css"/>
+
+</head>
+
+<body>
+
+<!-- ***** Preloader Start ***** -->
+<div id="js-preloader" class="js-preloader">
+    <div class="preloader-inner">
+        <span class="dot"></span>
+        <div class="dots">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</div>
+<!-- ***** Preloader End ***** -->
+
+<!-- ***** Header Area Start ***** -->
+<header class="header-area header-sticky">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <nav class="main-nav">
+                    <!-- ***** Logo Start ***** -->
+                    <a href="https://teamweb.pollub.pl" class="logo">
+                        <img th:src="@{/assets/images/teamweb_white.png}" alt="">
+                    </a>
+                    <!-- ***** Logo End ***** -->
+
+                    <!-- ***** Menu Start ***** -->
+                    <ul class="nav">
+                        <li><a th:href="@{/home}">Home</a></li>
+                        <li><a th:href="@{/browse/all}" class="active">Browse</a></li>
+                        <li sec:authorize="hasRole('ADMIN')"><a th:href="@{/model/all}">Models</a></li>
+                        <li><a th:href="@{/students/all}">Students</a></li>
+                        <li><a th:href="@{/profile/me}">Profile</a></li>
+                    </ul>
+                    <a class='menu-trigger'>
+                        <span>Menu</span>
+                    </a>
+                    <!-- ***** Menu End ***** -->
+                </nav>
+            </div>
+        </div>
+    </div>
+</header>
+<!-- ***** Header Area End ***** -->
+
+<div class="container">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="page-content">
+
+                <!-- ***** Search Start ***** -->
+                <div class="search">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="item">
+                                <div class="search-input">
+                                    <form id="search"
+                                          th:action="@{/browse/all}"
+                                          method="get">
+                                        <input type="text"
+                                               placeholder="Search by name, model, category... "
+                                               id='searchText'
+                                               name="query"
+                                               onkeypress="handle"
+                                               th:value="${query}">
+                                        <i class="fa fa-search"></i>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- ***** Search End ***** -->
+
+                <!-- ***** Browse Table Start ***** -->
+                <div class="browse-table">
+                    <div class="col-lg-12">
+                        <div class="heading-section-table">
+                            <h4><em>All Circuits</em> Table</h4>
+                        </div>
+                        <div class="item"
+                             th:each="model, stat : ${models}"
+                             th:classappend="${stat.last} ? ' last-item'">
+                            <ul>
+                                <li><img th:src="${model.imageUrl}" alt="" class="image-item"></li>
+                                <li><h4>Name</h4><span th:text="${model.name}">name</span></li>
+                                <li><h4>Model</h4><span th:text="${model.model}">model</span></li>
+                                <li><h4>Amount</h4><span th:text="${model.totalAmount}">total amount</span></li>
+                                <li><h4>Available</h4><span th:text="${model.available}">available</span></li>
+                                <li><h4>Category</h4><span th:text="${model.category.name}">Circuit</span></li>
+                                <li><h4>Last Loan</h4><span>22/06/2036</span></li>
+                                <li>
+                                    <div class="main-border-button"><a th:href="${model.datasheetUrl}">Datasheet</a>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="main-border-button">
+                                        <a href="#" th:onclick="|loanPrompt(${model.id}, ${model.available})|">
+                                            Loan
+                                        </a>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <div th:if="${models.isEmpty()}" class="heading-section-table">
+                            <h4>No results found</h4>
+                        </div>
+                    </div>
+                </div>
+                <!-- ***** Browse Table End ***** -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <p>Copyright © 2026 <a href="https://teamweb.pollub.pl">TeamWeb</a> Company. All rights reserved.
+
+                    <br>Developed by: <a href="https://github.com/DiZin4eR/TeamWebCircuitStorageWebSite" target="_blank"
+                                         title="Main Developer">DiZin4eR</a></p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+<!-- Scripts -->
+<!-- Bootstrap core JavaScript -->
+<script th:src="@{/vendor/jquery/jquery.min.js}"></script>
+<script th:src="@{/vendor/bootstrap/js/bootstrap.min.js}"></script>
+
+<script th:src="@{/assets/js/isotope.min.js}"></script>
+<script th:src="@{/assets/js/owl-carousel.js}"></script>
+<script th:src="@{/assets/js/tabs.js}"></script>
+<script th:src="@{/assets/js/popup.js}"></script>
+<script th:src="@{/assets/js/custom.js}"></script>
+
+<form id="loanForm" th:action="@{/loan/add}" method="post" style="display:none;">
+    <input type="hidden" name="modelId" id="loanModelId">
+    <input type="hidden" name="amount" id="loanAmount">
+</form>
+
+<script>
+    function loanPrompt(modelId, available) {
+
+        const value = prompt(
+            "Enter amount to loan (available: " + available + "):"
+        );
+
+        if (value === null) {
+            return false;
+        }
+
+        const amount = parseInt(value, 10);
+
+        if (isNaN(amount) || amount <= 0) {
+            alert("Please enter a valid positive number.");
+            return false;
+        }
+
+        if (amount > available) {
+            alert("Not enough items available.");
+            return false;
+        }
+
+        document.getElementById("loanModelId").value = modelId;
+        document.getElementById("loanAmount").value = amount;
+
+        document.getElementById("loanForm").submit();
+    }
+</script>
+
+</body>
+
+</html>

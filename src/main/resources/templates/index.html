@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+
+    <title>TeamWeb Circuit Database</title>
+
+    <!-- Bootstrap core CSS -->
+    <link rel="stylesheet" th:href="@{/vendor/bootstrap/css/bootstrap.min.css}">
+
+
+    <!-- Additional CSS Files -->
+    <link rel="stylesheet" th:href="@{/assets/css/fontawesome.css}">
+    <link rel="stylesheet" th:href="@{/assets/css/teamweb-database.css}">
+    <link rel="stylesheet" th:href="@{/assets/css/owl.css}">
+    <link rel="stylesheet" th:href="@{/assets/css/animate.css}">
+    <link rel="stylesheet" href="https://unpkg.com/swiper@7/swiper-bundle.min.css"/>
+
+</head>
+
+<body>
+
+<!-- ***** Preloader Start ***** -->
+<div id="js-preloader" class="js-preloader">
+    <div class="preloader-inner">
+        <span class="dot"></span>
+        <div class="dots">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</div>
+<!-- ***** Preloader End ***** -->
+
+<!-- ***** Header Area Start ***** -->
+<header class="header-area header-sticky">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <nav class="main-nav">
+                    <!-- ***** Logo Start ***** -->
+                    <a href="https://teamweb.pollub.pl" class="logo">
+                        <img th:src="@{/assets/images/teamweb_white.png}" alt="">
+                    </a>
+                    <!-- ***** Logo End ***** -->
+
+                    <!-- ***** Menu Start ***** -->
+                    <ul class="nav">
+                        <li><a th:href="@{/home}" class="active">Home</a></li>
+                        <li><a th:href="@{/browse/all}">Browse</a></li>
+                        <li sec:authorize="hasRole('ADMIN')"><a th:href="@{/model/all}">Models</a></li>
+                        <li><a th:href="@{/students/all}">Students</a></li>
+                        <li><a th:href="@{/profile/me}">Profile</a></li>
+                    </ul>
+                    <a class='menu-trigger'>
+                        <span>Menu</span>
+                    </a>
+
+                    <!-- ***** Menu End ***** -->
+                </nav>
+            </div>
+        </div>
+    </div>
+</header>
+<!-- ***** Header Area End ***** -->
+
+<div class="container">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="page-content">
+
+                <!-- ***** Banner Start ***** -->
+                <div class="main-banner">
+                    <div class="row">
+                        <div class="col-lg-7">
+                            <div class="header-text">
+                                <h6>Welcome To TeamWeb Circuit Storage</h6>
+                                <h4><em>Browse</em> Our Circuits Here</h4>
+                                <div class="main-button">
+                                    <a th:href="@{/browse/all}">Browse Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- ***** Banner End ***** -->
+
+                <!-- ***** Last Circuits Start ***** -->
+                <div class="last-circuits">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="heading-section">
+                                <h4><em>Last Circuits</em> Added</h4>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-3 col-sm-6"
+                                     th:each="model, stat : ${models}">
+                                    <div class="item">
+                                        <img th:src="${model.imageUrl}" alt="" style="width: 100%; height: 180px;">
+
+                                        <h4 class="col-lg-10">
+                                            <span class="upper"
+                                                  th:text="${model.name}"
+                                                  th:title="${model.name}">Fortnite</span>
+                                            <span class="bottom"
+                                                  th:text="${#temporals.format(model.createdAt, 'yyyy-MM-dd')}">Sandbox</span>
+                                        </h4>
+
+
+                                        <ul>
+                                            <li>
+                                                <i class="fa fa-stream"></i>
+                                                <b th:text="${model.totalAmount}">4.8</b>
+                                            </li>
+                                            <li>
+                                                <i class="fa fa-check"></i>
+                                                <b th:text="${model.available}">2.3M</b>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="col-lg-12">
+                                    <div class="main-button">
+                                        <a th:href="@{/browse/all}">Discover All</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- ***** Most Popular End ***** -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <p>Copyright © 2026 <a href="https://teamweb.pollub.pl">TeamWeb</a> Company. All rights reserved.
+
+                    <br>Developed by: <a href="https://github.com/DiZin4eR/TeamWebCircuitStorageWebSite" target="_blank"
+                                         title="Main Developer">DiZin4eR</a></p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+<!-- Scripts -->
+<!-- Bootstrap core JavaScript -->
+<script th:src="@{/vendor/jquery/jquery.min.js}"></script>
+<script th:src="@{/vendor/bootstrap/js/bootstrap.min.js}"></script>
+
+<script th:src="@{/assets/js/isotope.min.js}"></script>
+<script th:src="@{/assets/js/owl-carousel.js}"></script>
+<script th:src="@{/assets/js/tabs.js}"></script>
+<script th:src="@{/assets/js/popup.js}"></script>
+<script th:src="@{/assets/js/custom.js}"></script>
+
+
+</body>
+
+</html>
